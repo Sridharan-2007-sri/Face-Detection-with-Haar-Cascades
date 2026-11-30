@@ -58,7 +58,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Step 1: Read the image and convert the image into RGB
-image = cv2.imread('my photo.jpeg')  # Replace with your image path
+image = cv2.imread('srii.jpg')  # Replace with your image path
 image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
 # Step 2: Display the original image
@@ -95,7 +95,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Step 1: Read the image and convert it to RGB for displaying
-image = cv2.imread('my photo.jpeg')  # Replace with your actual image file path
+image = cv2.imread('srii.jpg')  # Replace with your actual image file path
 image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)  # Convert BGR to RGB
 
 # Original Image
@@ -151,7 +151,7 @@ class_labels = {0: 'background', 1: 'aeroplane', 2: 'bicycle', 3: 'bird', 4: 'bo
                 18: 'sofa', 19: 'train', 20: 'tvmonitor'}
 
 # Step 5: Read the image
-image = cv2.imread('my photo.jpeg')  # Replace with your image path
+image = cv2.imread('srii.jpg')  # Replace with your image path
 (h, w) = image.shape[:2]
 
 # Convert image to RGB for displaying with Matplotlib
