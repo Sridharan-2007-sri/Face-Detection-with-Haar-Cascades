@@ -58,13 +58,51 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Step 1: Read the image and convert the image into RGB
-image = cv2.imread('srii.jpg')  # Replace with your image path
+image = cv2.imread('group.jpeg')  # Replace with your image path
+
+if image is None:
+    raise FileNotFoundError("Image 'my photo.jpeg' was not found. Check the file name and notebook folder.")
+
 image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
 # Step 2: Display the original image
 plt.imshow(image_rgb)
 plt.title("Original Image")
 plt.axis('on')
+plt.show()
+
+# Load the pre-trained Haar Cascade face detector
+face_cascade = cv2.CascadeClassifier(
+    cv2.data.haarcascades + 'haarcascade_frontalface_default.xml'
+)
+
+if face_cascade.empty():
+    raise RuntimeError("Could not load the Haar Cascade face detector.")
+
+# Convert the image to grayscale and detect faces
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+faces = face_cascade.detectMultiScale(
+    gray,
+    scaleFactor=1.1,
+    minNeighbors=5,
+    minSize=(30, 30)
+)
+
+print("Number of faces detected:", len(faces))
+
+# Draw a rectangle around each detected face
+face_result = image.copy()
+
+for (x, y, w, h) in faces:
+    cv2.rectangle(face_result, (x, y), (x + w, y + h), (0, 255, 0), 7)
+
+# Display the face-detection result
+face_result_rgb = cv2.cvtColor(face_result, cv2.COLOR_BGR2RGB)
+plt.figure(figsize=(8, 6))
+plt.imshow(face_result_rgb)
+plt.title("Face Detection Result")
+plt.axis('off')
 plt.show()
 
 # Step 4: Set the pixels to display the ROI (Region of Interest)
@@ -95,7 +133,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Step 1: Read the image and convert it to RGB for displaying
-image = cv2.imread('srii.jpg')  # Replace with your actual image file path
+image = cv2.imread('group.jpeg')  # Replace with your actual image file path
 image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)  # Convert BGR to RGB
 
 # Original Image
@@ -151,7 +189,7 @@ class_labels = {0: 'background', 1: 'aeroplane', 2: 'bicycle', 3: 'bird', 4: 'bo
                 18: 'sofa', 19: 'train', 20: 'tvmonitor'}
 
 # Step 5: Read the image
-image = cv2.imread('srii.jpg')  # Replace with your image path
+image = cv2.imread('group.jpeg')  # Replace with your image path
 (h, w) = image.shape[:2]
 
 # Convert image to RGB for displaying with Matplotlib
@@ -183,31 +221,35 @@ plt.title("Object Detection with MobileNet-SSD")
 plt.axis("off")
 plt.show()
 
+
 ```
 
 ## Output:
 **Original Image**
 
-<Figure size 640x480 with 1 Axes><img width="342" height="434" alt="image" src="https://github.com/user-attachments/assets/187e065b-230e-49df-b022-3df81fa1033c" />
+<Figure size 640x480 with 1 Axes><img width="558" height="434" alt="image" src="https://github.com/user-attachments/assets/6aa9169c-9ef6-419c-bc9b-032975156088" />
+
 
 **Segmented ROI**
 
-<Figure size 640x480 with 1 Axes><img width="297" height="410" alt="image" src="https://github.com/user-attachments/assets/b2f8dc07-ef35-469c-ba82-74ff44505a0b" />
+<Figure size 640x480 with 1 Axes><img width="512" height="410" alt="image" src="https://github.com/user-attachments/assets/3ad1504d-f8d7-4dbc-87d9-96e461cbb212" />
 
 
 **Canny Edge Detection**
 
-<Figure size 640x480 with 1 Axes><img width="297" height="410" alt="image" src="https://github.com/user-attachments/assets/39152d3d-bca8-4216-be4a-f393c7ee264a" />
+<Figure size 640x480 with 1 Axes><img width="512" height="410" alt="image" src="https://github.com/user-attachments/assets/a5622dc2-27ff-405b-b9d3-0dc55266d8c8" />
+
 
 
 **Handwriting Detection**
 
-<Figure size 640x480 with 1 Axes><img width="297" height="410" alt="image" src="https://github.com/user-attachments/assets/ff09e8e9-64fb-44c0-834a-f2aad5cb087c" />
+<Figure size 640x480 with 1 Axes><img width="512" height="410" alt="image" src="https://github.com/user-attachments/assets/3c98fc50-f64c-4069-bd17-7361182a1acf" />
 
 
 **Object Detection with MobileNet-SSD**
 
-<Figure size 640x480 with 1 Axes><img width="336" height="410" alt="image" src="https://github.com/user-attachments/assets/bdd8e538-9d46-445b-84ab-722ad0b1257c" />
+<Figure size 640x480 with 1 Axes><img width="512" height="410" alt="image" src="https://github.com/user-attachments/assets/43319ddf-af3f-407f-939e-58f71186ebe0" />
+
 
 
 ## Result:
